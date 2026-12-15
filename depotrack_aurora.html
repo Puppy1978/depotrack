@@ -956,17 +956,66 @@ function demoPayload(){
     .map(function(a){return {id:a[0],nome:a[1],code:a[0],colore:a[2]}});
   var stati=[['disp','Disponibile','#3ddc97'],['ferma','Ferma','#ff5d5d'],['fermat','Ferma temporanea','#b57bff'],['prest','Prestito altro deposito','#ffc247'],['maint','Manutenzione ente esterno','#4fa8ff']]
     .map(function(a){return {id:a[0],nome:a[1],colore:a[2]}});
+  /* stessa disposizione del Deposito 3D: A 20 e B 18 stalli con colonnine (B17-B18 pantografi), C 22 stalli per gli snodati 18 m */
   var rows=[
-  ['2054','U2','disp','2','A-1',''],['2040','U2','ferma','','A-2','Freni'],['3004','U3','disp','D','A-3',''],['3003','U3','ferma','','A-4','Impianto aria'],
-  ['2052','U2','ferma','','A-5','Porta anteriore'],['3183','U3','disp','3','A-6',''],['3005','U3','fermat','','A-7','Attesa ricambio'],['2041','U2','disp','2','A-8',''],
-  ['6631','U9','ferma','','B-1','Motore'],['6683','U5','disp','D','B-2',''],['3184','U3','disp','3','B-3',''],['3007','U3','disp','D','B-4',''],
-  ['2049','U2','disp','2','B-6',''],['2047','U2','ferma','','B-7','Carrozzeria'],['3009','U3','prest','','B-8','Prestito San Donato'],
-  ['2051','U2','maint','','C-1','Ente esterno'],['3011','U3','ferma','','C-2','80p'],['3156','U3','disp','2','C-3',''],['3154','U3','disp','D','C-4',''],
-  ['6675','U5','disp','3','C-5',''],['6681','U5','fermat','','C-6','Diagnosi'],
-  ['2018','U1','disp','',null,''],['2019','U1','disp','',null,''],['2125','U1','disp','',null,''],['4012','U4','disp','',null,''],['3325','U3','disp','',null,''],['3239','U3','ferma','',null,'Revisione']];
+  ['2054', 'U2', 'disp', 'D', 'A-1', ''],
+  ['2041', 'U2', 'disp', '3', 'A-2', ''],
+  ['3004', 'U3', 'disp', '', 'A-3', ''],
+  ['3003', 'U3', 'ferma', '', 'A-4', 'Impianto aria'],
+  ['2052', 'U2', 'ferma', '', 'A-5', 'Porta anteriore'],
+  ['3183', 'U3', 'disp', '2', 'A-6', ''],
+  ['3005', 'U3', 'fermat', '', 'A-7', 'Attesa ricambio'],
+  ['2043', 'U2', 'disp', '2', 'A-8', ''],
+  ['3186', 'U3', 'disp', '2', 'A-9', ''],
+  ['2044', 'U2', 'disp', 'D', 'A-10', ''],
+  ['3188', 'U3', 'disp', '2', 'A-12', ''],
+  ['2056', 'U2', 'disp', '3', 'A-13', ''],
+  ['3190', 'U3', 'disp', '2', 'A-14', ''],
+  ['2058', 'U2', 'prest', '', 'A-16', 'Prestito altro deposito'],
+  ['3192', 'U3', 'disp', '2', 'A-18', ''],
+  ['2060', 'U2', 'disp', '', 'A-19', ''],
+  ['3184', 'U3', 'disp', '', 'B-1', ''],
+  ['3007', 'U3', 'disp', '2', 'B-2', ''],
+  ['2040', 'U2', 'ferma', '', 'B-3', 'Freni'],
+  ['2049', 'U2', 'disp', '3', 'B-5', ''],
+  ['2047', 'U2', 'ferma', '', 'B-6', 'Carrozzeria'],
+  ['3156', 'U3', 'disp', '2', 'B-7', ''],
+  ['3154', 'U3', 'disp', '', 'B-8', ''],
+  ['3011', 'U3', 'ferma', '', 'B-9', '80p'],
+  ['2062', 'U2', 'disp', '2', 'B-11', ''],
+  ['3158', 'U3', 'fermat', '', 'B-12', 'Diagnosi batterie'],
+  ['2064', 'U2', 'disp', '2', 'B-13', ''],
+  ['3160', 'U3', 'disp', '3', 'B-15', ''],
+  ['2018', 'U1', 'disp', '2', 'B-17', ''],
+  ['2019', 'U1', 'disp', '', 'B-18', ''],
+  ['6631', 'U9', 'ferma', '', 'C-1', 'Motore'],
+  ['6601', 'U9', 'disp', '2', 'C-2', ''],
+  ['6603', 'U9', 'disp', '2', 'C-3', ''],
+  ['6604', 'U9', 'disp', '2', 'C-4', ''],
+  ['6606', 'U9', 'disp', 'D', 'C-6', ''],
+  ['6608', 'U9', 'disp', '2', 'C-7', ''],
+  ['6609', 'U9', 'fermat', '', 'C-8', 'Attesa pneumatici'],
+  ['6611', 'U9', 'disp', '3', 'C-9', ''],
+  ['6612', 'U9', 'disp', '3', 'C-11', ''],
+  ['6614', 'U9', 'disp', '2', 'C-12', ''],
+  ['6615', 'U9', 'disp', 'D', 'C-13', ''],
+  ['6617', 'U9', 'maint', '', 'C-15', 'Ente esterno'],
+  ['6619', 'U9', 'disp', '2', 'C-16', ''],
+  ['6620', 'U9', 'disp', 'D', 'C-18', ''],
+  ['6622', 'U9', 'disp', '3', 'C-20', ''],
+  ['6624', 'U9', 'disp', 'D', 'C-21', ''],
+  ['2125', 'U1', 'disp', '', null, ''],
+  ['4012', 'U4', 'disp', '', null, ''],
+  ['4014', 'U4', 'disp', '', null, ''],
+  ['3325', 'U3', 'disp', '', null, ''],
+  ['6683', 'U5', 'disp', '', null, ''],
+  ['6675', 'U5', 'disp', '', null, ''],
+  ['6681', 'U5', 'fermat', '', null, 'Diagnosi'],
+  ['2051', 'U2', 'maint', '', null, 'Ente esterno'],
+  ['3239', 'U3', 'ferma', '', null, 'Revisione']];
   var fleet=[],assign={},turni={};
   rows.forEach(function(a){fleet.push({id:'v'+a[0],targa:a[0],model:'',type:a[1],stato:a[2],note:a[5]});if(a[4]){assign[a[4]]='v'+a[0];if(a[3])turni[a[4]]=a[3]}});
-  return {data:{tipi:tipi,stati:stati,fleet:fleet,assign:assign,corsie:[{id:'A',nome:'Colonnine Alstom',slots:8},{id:'B',nome:'Lato officina',slots:8},{id:'C',nome:'Fondo piazzale',slots:8}]},turni:turni,
+  return {data:{tipi:tipi,stati:stati,fleet:fleet,assign:assign,corsie:[{id:'A',nome:'Fila A · colonnine',slots:20},{id:'B',nome:'Fila B · colonnine e pantografi',slots:18},{id:'C',nome:'Fila C · snodati 18 m',slots:22}]},turni:turni,
     log:[['06:12','Il 2040 passa a Ferma: freni','#ff5d5d'],['06:31','3005 in attesa di ricambio','#b57bff'],['06:48','3009 in prestito a San Donato','#ffc247'],['07:05','2054 assegnato a A-1','#3ddc97'],['07:20','2051 in manutenzione presso ente esterno','#4fa8ff']]};
 }
 
@@ -1696,6 +1745,20 @@ setInterval(function(){if(S.view==='officina')renderOff()},60000);
 function openOffWin(){
   var u=new URL('officina_dashboard.html?v='+Date.now(),location.href).href; /* sempre l'ultima versione, niente cache */
   var w=window.open(u,'depotrack_officina','popup=yes,width=1320,height=780');
+  if(w){try{w.focus()}catch(e){}}else toast('Il browser ha bloccato la finestra: consenti i popup per questo sito');
+}
+/* ---------- Deposito 3D: finestra a parte, riceve flotta/stati/stalli (sola lettura) ---------- */
+var BC3=null;try{BC3=new BroadcastChannel('depotrack3d')}catch(e){}
+var P3T=null,P3S='';
+function snap3d(){return {ts:Date.now(),live:!!S.live,tipi:TL,stati:SL,turni:TURNI,veh:V.map(function(v){return {id:v.id,n:v.n,tipo:v.tipo,s:v.s,stall:v.stall,note:v.note}})}}
+function pub3d(force){clearTimeout(P3T);P3T=setTimeout(function(){var d=snap3d(),k=JSON.stringify([d.live,d.veh,d.turni]);if(!force&&k===P3S)return;P3S=k;
+  try{localStorage.setItem('depotrack3d',JSON.stringify(d))}catch(e){}if(BC3)try{BC3.postMessage({t:'snap',d:d})}catch(e){}},120)}
+if(BC3)BC3.onmessage=function(e){var m=e.data||{};if(m.t==='hello')pub3d(true);if(m.t==='focus'&&byId(m.id)){try{window.focus()}catch(x){}openInsp(m.id)}};
+setInterval(function(){pub3d(false)},3000);
+function open3dWin(){
+  pub3d(true);
+  var u=new URL('deposito3d.html?v='+Date.now(),location.href).href;
+  var w=window.open(u,'depotrack_3d','popup=yes,width=1320,height=820');
   if(w){try{w.focus()}catch(e){}}else toast('Il browser ha bloccato la finestra: consenti i popup per questo sito');
 }
 /* ---------- navigazione ---------- */
@@ -3223,6 +3286,7 @@ function menuItems(){
     {ic:'🚨',l:'Fermi',fn:openFermi,pin:1},{ic:'⏸',l:'Ferme temporanee',fn:openFermeTemp,pin:1},
     {ic:'🚌',l:'Aggiorna parco da SAP',fn:openSinossi,pin:1},{ic:'📥',l:'Importa FERMI da SAP',fn:openImportSap,pin:1},{ic:'📏',l:'Importa km da SAP',s:(KMMETA&&KMMETA.ts>=kmMonday())?'✓':'⚠',fn:openImportKm,pin:1},{ic:'⛽',l:'Importa gasolio da SAP',fn:openImportGas,pin:1},{ic:'📋',l:'Avvisi SAP',fn:openAvvisi,pin:1},{ic:'📉',l:'Statistiche fermi',fn:openStatFermi,pin:1},
     {ic:'🔧',l:'Dashboard officina',fn:openOffWin},
+    {ic:'🧊',l:'Deposito 3D',fn:open3dWin},
     {h:'Report'},
     {ic:'🎯',l:'KPI FLEET',fn:openKpi,pin:1},{ic:'📈',l:'Disponibilità',fn:openDispo,pin:1},{ic:'🔧',l:'Revisioni',fn:openRevisioni,pin:1},{ic:'📋',l:'Log movimenti',fn:openLog,pin:1},
     {ic:'⬆',l:'Esporta / Backup',fn:openBackup,pin:1},{ic:'📊',l:'Excel (CSV)',fn:doExcel,pin:1},{ic:'📄',l:'PDF piazzale',fn:printPiazzale,pin:1},
@@ -3294,6 +3358,7 @@ function render(){
   if(REDRAW){try{REDRAW()}catch(e){REDRAW=null}}
   if(S.sel){if(byId(S.sel)){if(document.activeElement!==$('#inote')&&insp.classList.contains('open'))openInsp(S.sel)}else closeInsp()}
   fitStage();setTimeout(fitStage,300);
+  pub3d(false);
 }
 
 /* ---------- collegamento a Firebase ---------- */
@@ -3368,7 +3433,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){mov
 /* ponte per la prova Anime.js */
 window.AUR={get S(){return S},atStall:atStall,placeAt:function(v,sid){placeAt(v,sid)},gate:gate,repaintAll:repaintAll,board:board,
   canMove:function(){return !!(DB&&S.live&&ME.role&&(ME.role==='superuser'||ME.role==='piazzale'))}};
-startLive();
+if((function(){try{return new URLSearchParams(location.search).get('demo')==='1'}catch(e){return false}})())loadDemo('modalità demo');else startLive();
 })();
 </script>
 <script type="module">
