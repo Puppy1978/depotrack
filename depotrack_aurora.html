@@ -1882,8 +1882,13 @@ function togglePin(){
 }
 
 /* ---------- login ---------- */
+var DEMO_URL=(function(){try{return new URLSearchParams(location.search).get('demo')==='1'}catch(e){return false}})();
 function openLogin(){
   if(ME.role)return;
+  if(DEMO_URL){
+    modal({title:'Sei nella versione demo',html:'<div class="sub2">Questa è Aurora in <b>modalità demo</b> (indirizzo con <b style="font-family:var(--f-mono)">?demo=1</b>): dati finti, qui non si accede e non si salva niente.<br><br>Per modificare apri Aurora normale e fai l\'accesso lì.</div>',foot:[{label:'Resto nella demo'},{label:'Apri Aurora normale',cls:'pri',fn:function(){location.href=location.pathname}}]});
+    return;
+  }
   var file=location.protocol==='file:';
   var h='';
   if(file)h+='<div class="mt-warn">Da file locale Firebase non permette il login.</div><div class="sub2">Apri Aurora da un mini-server: nel terminale, nella cartella del file, scrivi<br><b style="font-family:var(--f-mono)">python3 -m http.server 8000</b><br>e poi vai su <b style="font-family:var(--f-mono)">http://localhost:8000/depotrack_aurora.html</b></div>';
@@ -3433,7 +3438,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){mov
 /* ponte per la prova Anime.js */
 window.AUR={get S(){return S},atStall:atStall,placeAt:function(v,sid){placeAt(v,sid)},gate:gate,repaintAll:repaintAll,board:board,
   canMove:function(){return !!(DB&&S.live&&ME.role&&(ME.role==='superuser'||ME.role==='piazzale'))}};
-if((function(){try{return new URLSearchParams(location.search).get('demo')==='1'}catch(e){return false}})())loadDemo('modalità demo');else startLive();
+if(DEMO_URL)loadDemo('modalità demo');else startLive();
 })();
 </script>
 <script type="module">
