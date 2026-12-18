@@ -2098,21 +2098,21 @@ function statTopHtml(T,days){
 }
 /* ---------- Statistiche fermi: categorie guasti, andamento, rientri falliti, modelli, storia mezzo (comune ad Aurora e DepoTrack) ---------- */
 var SC_CAT=[
-  ['batt','🔋','Batterie di trazione',/trazion|alta\s*tension|\bhv\b|pacco\s*batter|cell[ae]\b|\bbms\b|modul[oi]\s*batter|batteri[ae]\s*(di\s*)?trazion/i],
-  ['elettr','⚡','Impianto elettrico e ricarica',/24\s*v|serviz|ausiliar|avviament|batteria\s*tampone/i],
-  ['battn','🔋','Batterie (trazione o 24V non indicato)',/batter|accumulat/i],
-  ['porte','🚪','Porte',/\bport[ae]\b|porte|portell|rampa|pedan/i],
-  ['clima','❄️','Clima e riscaldamento',/clim|condiz|riscald|a\/c|hvac|aria cond|ventil|webasto|spheros/i],
-  ['freni','🛑','Freni',/fren|\babs\b|\bebs\b|pastigl|disch|pinz/i],
-  ['elettr','⚡','Impianto elettrico e ricarica',/elettr|ricaric|pantograf|inverter|alternat|cablagg|fusibil|luci|fari|centralin|display|indicator|obliter|\bcan\b|spia/i],
-  ['motore','⚙️','Motore e trasmissione',/motor|cambio|olio|turbo|radiat|raffredd|trasmiss|frizion|iniett|gasolio|adblue|scaric|cinghi|acqua/i],
-  ['sosp','🛞','Sospensioni, sterzo, ruote',/sospens|ammortizz|balestr|soffiett|sterz|pneum|gomm|ruot|forat|cerchi/i],
-  ['carr','🚧','Carrozzeria e sinistri',/urt|sinistr|incident|vetr|cristall|specchi|carrozz|paraurt|graffi|vandal/i]
+  ['batt','🔋','Batterie di trazione',/\btrazion|\balta\s*tension|\bhv\b|\bpacco\s*batter|\bcell[ae]\b|\bbms\b|\bmodul[oi]\s*batter/i],
+  ['elettr','⚡','Impianto elettrico e ricarica',/\b24\s*v|\bbassa\s*tension|\bserviz|\bausiliar|\bavviament|\btampone/i],
+  ['battn','🔋','Batterie (trazione o 24V non indicato)',/\bbatter|\baccumulat/i],
+  ['carr','🚧','Carrozzeria, sinistri e infiltrazioni',/\binfiltraz|\burt[oi]|\bsinistr|\bsini\b|\bincident|\bvetr[oi]|\bcristall|\bspecchi|\bcarrozz|\bparaurt|\bgraffi|\bvandal|\badesiv|\bsedil|\bpavimen/i],
+  ['porte','🚪','Porte',/\bport[ae]\b|\bporte\b|\bportell|\brampa|\bpedan/i],
+  ['clima','❄️','Clima e riscaldamento',/\bclim|\bcondiz|\briscald|\ba\/c\b|\bhvac|\baria\s*cond|\bventil|\bwebasto|\bspheros/i],
+  ['freni','🛑','Freni',/\bfren|\babs\b|\bebs\b|\bpastigl|\bdisch[io]\b|\bpinz/i],
+  ['elettr','⚡','Impianto elettrico e ricarica',/\belettr|\bricaric|\bpantograf|\binverter|\balternat|\bcablagg|\bfusibil|\bluci\b|\bfari\b|\bfanal|\bcentralin|\bdisplay|\bindicator|\bobliter|\bspia\b/i],
+  ['motore','⚙️','Motore e trasmissione',/\bmotor|\bcambio|\bolio|\bturbo|\bradiat|\braffredd|\btrasmiss|\bfrizion|\biniett|\bgasolio|\badblue|\bscaric|\bcinghi/i],
+  ['sosp','🛞','Sospensioni, sterzo, ruote',/\bsospens|\bammortizz|\bbalestr|\bsoffiett|\bsterz|\bpneum|\bgomm|\bruot|\bforat|\bcerchi/i]
 ];
 function scCat(t){
   var s=((t&&t.descr)||'')+' '+((t&&t.man)?'':'');
   if(t&&t.descr){for(var i=0;i<SC_CAT.length;i++)if(SC_CAT[i][3].test(t.descr))return {k:SC_CAT[i][0],ic:SC_CAT[i][1],nm:SC_CAT[i][2]}}
-  if(t&&t.sin)return {k:'carr',ic:'🚧',nm:'Carrozzeria e sinistri'};
+  if(t&&t.sin)return {k:'carr',ic:'🚧',nm:'Carrozzeria, sinistri e infiltrazioni'};
   if(t&&t.descr)return {k:'altro',ic:'🔧',nm:'Altri guasti'};
   return {k:'nd',ic:'·',nm:'Non classificati'};
 }
