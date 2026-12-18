@@ -5289,7 +5289,7 @@ function statRenderBase(){
     </div>` : '';
 
   const topEl=document.getElementById('stat-top');
-  if(topEl) topEl.innerHTML=statTopHtml(statTop(entries,_statPeriodDays,5),_statPeriodDays);
+  if(topEl) topEl.innerHTML=statTopHtml(statTop(entries,_statPeriodDays,10),_statPeriodDays);
   const wrap=document.getElementById('stat-bars');
   if(!rows.length){
     wrap.innerHTML='<div class="fermi-empty">Nessun fermo registrato in questo periodo</div>';
@@ -5376,7 +5376,7 @@ function printStatFermi(){
     <div class="sumcard"><b>${fmtDur(avgMs)}</b><span>Durata media</span></div>
     <div class="sumcard"><b>${top?top.targa:'—'}</b><span>${top?'Più fermato · '+top.count+'×':'—'}</span></div>
   </div>
-  ${statTopPrint(statTop(entries,_statPeriodDays,5))}${scReport(entries,_statPeriodDays,statFleet(),sfTipoEp)}<h3 style="font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:14px 0 6px">Tutti i mezzi</h3>
+  ${statTopPrint(statTop(entries,_statPeriodDays,10))}${scReport(entries,_statPeriodDays,statFleet(),sfTipoEp)}<h3 style="font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:14px 0 6px">Tutti i mezzi</h3>
   <table>
     <thead><tr><th>Mezzo</th><th>Modello</th><th style="text-align:center;">N° fermi</th><th>Durata totale</th><th>Durata media</th></tr></thead>
     <tbody>${tblRows||'<tr><td colspan="5" style="text-align:center;color:#aaa;padding:20px;">Nessun fermo registrato in questo periodo</td></tr>'}</tbody>
