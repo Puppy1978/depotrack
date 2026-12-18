@@ -1120,6 +1120,7 @@ let READERR=false,REFS=[];
 function attachDB(){
  if(!DB)return;
  REFS.forEach(r=>{try{r.off()}catch(e){}});REFS=[];READERR=false;
+ LOG=[];const lb0=document.getElementById('logBox');if(lb0)lb0.innerHTML=UNLOCK?'Caricamento…':'🔒 Sblocca per vedere le modifiche (contengono i nomi).';
  const rRows=DB.ref(ROOT+'/rows'),rLists=DB.ref(ROOT+'/lists'),rLog=DB.ref(ROOT+'/log').orderByKey().limitToLast(60);
  REFS=[rRows,rLists,rLog];
  rRows.on('value',s=>{const o=s.val()||{};S.rows=Object.keys(o).map(k=>({...o[k],id:k,vettura:String(o[k].vettura??'')}));markChanges(S.rows);LOADED=true;READERR=false;cacheSave();setStatus('live');render()},
