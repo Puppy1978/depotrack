@@ -2118,6 +2118,7 @@ auth.onAuthStateChanged(user=>{
       if(pwBtn){ pwBtn.textContent='👁'; pwBtn.title='Mostra password'; }
     }
     teardownPresence();
+    privOff();
     if(wasLoggedIn){
       const ruoloLbl = prevRole==='superuser'?'SUPERUSER':prevRole==='piazzale'?'PIAZZALE':'OFFICINA';
       const key = 'log_'+Date.now()+'_'+Math.random().toString(36).slice(2,6);
@@ -2141,6 +2142,7 @@ auth.onAuthStateChanged(user=>{
     if(btn){ btn.disabled=false; btn.textContent='🔓 ACCEDI'; }
     resetInactivityTimer();
     setupPresence(myUid, myName, myRole);
+    privOn();
     const ruoloLblIn = myRole==='superuser'?'SUPERUSER':myRole==='piazzale'?'PIAZZALE':'OFFICINA';
     const logKeyIn = 'log_'+Date.now()+'_'+Math.random().toString(36).slice(2,6);
     LOG_REF.child(logKeyIn).set({ts:Date.now(), type:'accesso', txt:`${myName} ha effettuato l'accesso (${ruoloLblIn})`});
@@ -2205,12 +2207,12 @@ function teardownPresence(){
   if(presenceConnRef){ presenceConnRef.off(); presenceConnRef=null; }
 }
 
-PRESENCE_REF.on('value', snap=>{
+function presOnSnap(snap){
   presenceList = snap.val()||{};
   document.querySelectorAll('.presence-count').forEach(e=>e.textContent=Object.keys(presenceList).length);
   const mm=document.getElementById('monline');
   if(mm && mm.style.display!=='none') renderPresenza();
-});
+}
 
 function openPresenza(){
   renderPresenza();
@@ -4201,11 +4203,14 @@ function statFermoEnd(vid){
 let logEntries = [];
 let logFilter = 'all';
 
-LOG_REF.on('value', snap=>{
+// registro con i nomi: si legge solo dopo l'accesso (GDPR) → listener agganciato al login
+function logOnSnap(snap){
   const data = snap.val()||{};
   logEntries = Object.values(data).sort((a,b)=>b.ts-a.ts).slice(0,500);
   if(document.getElementById('mlog').style.display!=='none') renderLog();
-});
+}
+function privOn(){ privOff(); LOG_REF.on('value', logOnSnap, ()=>{}); PRESENCE_REF.on('value', presOnSnap, ()=>{}); }
+function privOff(){ try{ LOG_REF.off('value', logOnSnap); PRESENCE_REF.off('value', presOnSnap); }catch(e){} logEntries=[]; }
 
 function addLog(type, txt, extra){
   const entry = { ts:Date.now(), type, txt };

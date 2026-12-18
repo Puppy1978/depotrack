@@ -628,6 +628,7 @@ function openStorico(){
   var M=modal({title:'📋 Storico officina',wide:true,html:'<div class="frm2" style="grid-template-columns:1fr 1fr 1.2fr"><label><div class="lab">Dal</div><input class="field" type="date" id="sf" value="'+isoD(Date.now()-6*864e5)+'"></label><label><div class="lab">Al</div><input class="field" type="date" id="st2" value="'+isoD(Date.now())+'"></label><label><div class="lab">Vettura / posto / etichetta</div><input class="field" id="sq" placeholder="es. 3009, C2, Carrozzeria" autocomplete="off"></label></div><div class="sub" id="ssum" style="margin:12px 0 6px">Carico…</div><div class="sto" id="stab"></div>',
     foot:[{label:'⬇ Esporta CSV',keep:true,fn:function(){csv()}},{label:'Chiudi',cls:'pri'}]});
   var ALL=[],rows=[];
+  if(!ME.uid){$('#ssum',M.el).textContent='🔒 Accedi per vedere lo storico: contiene i nomi di chi ha lavorato sui mezzi.';return}
   DB.ref('depotrack_officina_storico').once('value').then(function(sn){var o=sn.val()||{};ALL=Object.keys(o).map(function(k){var r=o[k];r.k=k;return r}).filter(function(r){return r&&r.in});draw()}).catch(function(e){$('#ssum',M.el).textContent='⚠ Non riesco a leggere lo storico: '+(e&&e.message||e)});
   function draw(){
     var f=parseD($('#sf',M.el).value),t=parseD($('#st2',M.el).value),q=$('#sq',M.el).value.trim().toLowerCase();
@@ -707,12 +708,20 @@ function openLogin(){
   $('#lp',M.el).onkeydown=function(ev){if(ev.key==='Enter')go()};
   setTimeout(function(){$('#le',M.el).focus()},60);
 }
+/* registro con i nomi: si legge solo dopo l'accesso (GDPR) */
+var LOGR=null,LOGF=null;
+function logOn(){logOff();if(!DB)return;LOGR=DB.ref('depotrack_log').orderByKey().limitToLast(400);LOGF=LOGR.on('value',function(s){
+      var o=s.val()||{},t0=day0(Date.now());
+      TODAY=Object.keys(o).map(function(k){return o[k]}).filter(function(e){return e&&e.type==='officina'&&e.ts>=t0}).sort(function(a,b){return b.ts-a.ts});
+      renderToday();
+    },function(){})}
+function logOff(){if(LOGR){try{LOGR.off('value',LOGF)}catch(e){}}LOGR=null;TODAY=[];try{renderToday()}catch(e){}}
 function onAuth(user){
-  if(!user){var was=!!ME.uid;ME={uid:null,name:'',role:null};paintUser();render();if(was)toast('Disconnesso');return}
+  if(!user){var was=!!ME.uid;ME={uid:null,name:'',role:null};logOff();paintUser();render();if(was)toast('Disconnesso');return}
   DB.ref('depotrack_user/'+user.uid).once('value').then(function(s){
     var u=s.val();if(!u||!u.ruolo){toast('Utente non abilitato');AUTH.signOut();return}
     ME={uid:user.uid,name:u.nome||user.email,role:String(u.ruolo).trim().toLowerCase()};
-    resetInact();paintUser();render();toast('Ciao '+ME.name+' · '+ME.role);
+    resetInact();logOn();paintUser();render();toast('Ciao '+ME.name+' · '+ME.role);
   }).catch(function(err){toast('Errore verifica utente: '+err.message);AUTH.signOut()});
 }
 /* stessa regola di Aurora: 20 minuti senza toccare niente = logout (la dashboard resta visibile) */
@@ -862,11 +871,6 @@ else{
     DB.ref('depotrack').on('value',function(s){var d=s.val()||{};ingest(d);LIVE=true;setStatus('live');render();if(first){first=false;if(AUTH)AUTH.onAuthStateChanged(onAuth)}},function(){setStatus('err');toast('Accesso al database negato')});
     DB.ref('depotrack_officina').on('value',function(s){offIngest(s.val());render()},function(){});
     DB.ref('depotrack_rentri').on('value',function(s){RENTRI=s.val()||{};render()},function(){});
-    DB.ref('depotrack_log').orderByKey().limitToLast(400).on('value',function(s){
-      var o=s.val()||{},t0=day0(Date.now());
-      TODAY=Object.keys(o).map(function(k){return o[k]}).filter(function(e){return e&&e.type==='officina'&&e.ts>=t0}).sort(function(a,b){return b.ts-a.ts});
-      renderToday();
-    },function(){});
     DB.ref('.info/connected').on('value',function(s){if(LIVE)setStatus(s.val()?'live':'off')});
   }
 }

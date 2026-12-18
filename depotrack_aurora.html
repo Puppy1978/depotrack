@@ -1928,11 +1928,24 @@ function signOutClean(){
   var r=myPres,c=presConn;myPres=null;presConn=null;if(c)c.off();
   if(r){r.onDisconnect().cancel();r.remove().catch(function(){}).then(function(){AUTH.signOut()})}else AUTH.signOut();
 }
+/* dati con nomi di persone (registro, chi è online): si leggono solo dopo l'accesso (GDPR) */
+var PRIV=[];
+function privOn(){
+  privOff();if(!DB)return;
+  var r1=DB.ref('depotrack_log').orderByKey().limitToLast(500),f1=r1.on('value',function(snap){
+    var o=snap.val()||{};
+    LL=Object.keys(o).map(function(k){return o[k]}).filter(function(e){return e&&e.ts}).sort(function(a,b){return b.ts-a.ts});
+    if(gotData)setLog(LL);
+  },function(){});
+  var r2=DB.ref('depotrack_presence'),f2=r2.on('value',function(s){PRES=s.val()||{};$$('.presence-count').forEach(function(e){e.textContent=Object.keys(PRES).length})},function(){});
+  PRIV=[[r1,f1],[r2,f2]];
+}
+function privOff(){PRIV.forEach(function(p){try{p[0].off('value',p[1])}catch(e){}});PRIV=[];LL=[];PRES={};if(gotData)setLog(LL);$$('.presence-count').forEach(function(e){e.textContent='0'})}
 function onAuth(user){
   var b=document.body;
   if(!user){
     var was=!!ME.uid,pn=ME.name,pr=ME.role;
-    ME={uid:null,name:'',role:null};b.classList.remove('role-superuser','role-piazzale','role-officina','authed');teardownPresence();
+    ME={uid:null,name:'',role:null};b.classList.remove('role-superuser','role-piazzale','role-officina','authed');teardownPresence();privOff();
     if(was&&DB){DB.ref('depotrack_log/'+nk('log')).set({ts:Date.now(),type:'uscita',txt:pn+' ha effettuato il logout ('+String(pr).toUpperCase()+')'}).catch(function(){})}
     paintUser();if(S.sel)openInsp(S.sel);return;
   }
@@ -1941,7 +1954,7 @@ function onAuth(user){
     if(!u||!u.ruolo){toast('Utente non abilitato (UID '+user.uid+')');AUTH.signOut();return}
     ME={uid:user.uid,name:u.nome||user.email,role:String(u.ruolo).trim().toLowerCase()};
     b.classList.remove('role-superuser','role-piazzale','role-officina');b.classList.add('authed','role-'+ME.role);
-    resetInact();setupPresence();paintUser();setTimeout(kpiSnap,8000);setTimeout(kmRemCheck,4000);
+    resetInact();setupPresence();privOn();paintUser();setTimeout(kpiSnap,8000);setTimeout(kmRemCheck,4000);
     DB.ref('depotrack_log/'+nk('log')).set({ts:Date.now(),type:'accesso',txt:ME.name+' ha effettuato l\'accesso ('+ME.role.toUpperCase()+')'}).catch(function(){});
     toast('Ciao '+ME.name+' · '+ME.role);if(S.sel)openInsp(S.sel);
   }).catch(function(err){toast('Errore verifica utente: '+err.message);AUTH.signOut()});
@@ -3633,14 +3646,8 @@ function startLive(){
     if(first){wxInit();if(AUTH)AUTH.onAuthStateChanged(onAuth)}
   },function(err){loadDemo('accesso al database negato')});
   DB.ref('depotrack_turni').on('value',function(snap){LT=snap.val()||{};if(gotData){TURNI=LT;repaintAll();if(S.sel&&insp.classList.contains('open'))openInsp(S.sel)}},function(){});
-  DB.ref('depotrack_log').orderByKey().limitToLast(500).on('value',function(snap){
-    var o=snap.val()||{};
-    LL=Object.keys(o).map(function(k){return o[k]}).filter(function(e){return e&&e.ts}).sort(function(a,b){return b.ts-a.ts});
-    if(gotData)setLog(LL);
-  },function(){});
   DB.ref('depotrack_revisioni').on('value',function(s){REV=s.val()||{};if(REDRAW){try{REDRAW()}catch(e){REDRAW=null}}},function(){});
   DB.ref('depotrack_stat_fermi').on('value',function(s){SF=s.val()||{};if(REDRAW){try{REDRAW()}catch(e){REDRAW=null}}},function(){});
-  DB.ref('depotrack_presence').on('value',function(s){PRES=s.val()||{};$$('.presence-count').forEach(function(e){e.textContent=Object.keys(PRES).length})},function(){});
   DB.ref('depotrack_sap_import').on('value',function(s){SAPTS=s.val()||null;paintSap()},function(){});
   DB.ref('depotrack_sap_avvisi').on('value',function(s){AVV=s.val()||{};if(REDRAW){try{REDRAW()}catch(e){REDRAW=null}}if(gotData&&S.sel&&insp.classList.contains('open'))openInsp(S.sel)},function(){});
   DB.ref('depotrack_manutenzione').on('value',function(s){MANT=!!s.val();document.body.classList.toggle('mant',MANT);buildMenu()},function(){});
