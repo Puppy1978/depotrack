@@ -533,6 +533,7 @@ body.v3d.compact .slots{gap:30px 18px}
 .turni .opt.on[data-t="2"]{background:#2fa8ff;color:#021a2e}
 .turni .opt.on[data-t="3"]{background:#ffc20e;color:#2a1c00}
 
+.pvinfo{margin-top:12px;font-size:12px;color:var(--mut);line-height:1.45}.pvinfo summary{cursor:pointer;font-weight:700;color:var(--txt);margin-top:6px}.pvinfo ul{margin:6px 0 0;padding-left:18px}.pvinfo li{margin:3px 0}.pvinfo b{color:var(--txt)}
 .sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .sgrid>div{padding:12px 14px;border-radius:16px;background:rgba(128,128,150,.12)}
 .sgrid b{display:block;font-family:var(--f-display);font-weight:var(--dw);font-size:26px;letter-spacing:var(--dls)}
@@ -1900,7 +1901,7 @@ function openLogin(){
   var file=location.protocol==='file:';
   var h='';
   if(file)h+='<div class="mt-warn">Da file locale Firebase non permette il login.</div><div class="sub2">Apri Aurora da un mini-server: nel terminale, nella cartella del file, scrivi<br><b style="font-family:var(--f-mono)">python3 -m http.server 8000</b><br>e poi vai su <b style="font-family:var(--f-mono)">http://localhost:8000/depotrack_aurora.html</b></div>';
-  h+='<div class="frm"><div><div class="lab">Email</div><input class="field" id="lg-e" type="email" autocomplete="username"></div><div><div class="lab">Password</div><input class="field" id="lg-p" type="password" autocomplete="current-password"></div><div class="mt-warn" id="lg-err"></div></div>';
+  h+='<div class="frm"><div><div class="lab">Email</div><input class="field" id="lg-e" type="email" autocomplete="username"></div><div><div class="lab">Password</div><input class="field" id="lg-p" type="password" autocomplete="current-password"></div><div class="mt-warn" id="lg-err"></div></div>'+'<div class="pvinfo"><div class="pv-l">🔒 Accedendo, vengono registrati il tuo nome, gli accessi e le modifiche che fai.</div><details><summary>Informativa privacy</summary><ul><li><b>Cosa si registra:</b> nome e ruolo, email di accesso, ora di accesso e di uscita, le modifiche che fai (cosa e quando) e chi è collegato in quel momento.</li><li><b>Perché:</b> sapere chi ha fatto cosa su piazzale e officina e tenere sicuri gli accessi.</li><li><b>Chi lo vede:</b> solo chi ha fatto l\'accesso. In sola consultazione i nomi non si vedono.</li><li><b>Dove:</b> Google Firebase, server in Belgio (Unione Europea).</li><li><b>Per quanto:</b> finché il registro non viene svuotato dall\'amministratore.</li><li><b>I tuoi diritti:</b> puoi chiedere di vedere, correggere o cancellare i tuoi dati a Mauro Baravaglio, amministratore del sistema.</li></ul></details></div>';
   var M=modal({title:'Accedi a DepoTrack',html:h,foot:[{label:'Solo consultazione'},{label:'Accedi',cls:'pri',keep:true,fn:function(){go3()}}]});
   function go3(){
     var e=$('#lg-e',M.el).value.trim(),p=$('#lg-p',M.el).value,er=$('#lg-err',M.el);er.textContent='';
