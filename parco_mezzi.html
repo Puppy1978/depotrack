@@ -521,6 +521,29 @@ body.dragging-stall .fab{display:none!important;}
 .stat-targa{font-family:var(--mono);font-weight:bold;font-size:12px;color:var(--txt);}
 .stat-barwrap{height:16px;background:var(--sur2);border:1px solid var(--brd);overflow:hidden;}
 .stat-bar{height:100%;background:#ff8a5c;min-width:2px;}
+.t5h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:4px 0 8px;font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--mut)}.t5h b{color:#ff8a5c;font-size:11px;letter-spacing:2px}
+.t5{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.t5c{background:var(--sur2);border:1px solid var(--brd);border-left:3px solid #ff8a5c;padding:10px 12px;display:grid;gap:8px}
+.t5top{display:flex;align-items:center;gap:10px;min-width:0}
+.t5rk{flex:none;width:22px;height:22px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:900;background:#ff8a5c;color:#1a0800}
+.t5n{font-family:var(--sans);font-weight:900;font-size:22px;line-height:1;color:var(--txt)}
+.t5m{min-width:0;flex:1;font-family:var(--mono);font-size:10px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t5k{flex:none;text-align:right;font-family:var(--mono);font-size:10px;color:var(--mut)}.t5k b{display:block;font-family:var(--sans);font-size:18px;color:var(--txt)}
+.t5l{font-family:var(--mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
+.t5ty{display:flex;flex-wrap:wrap;gap:5px}
+.t5g{display:inline-flex;gap:5px;max-width:100%;padding:3px 8px;border:1px solid var(--brd);font-family:var(--mono);font-size:11px;font-weight:bold;color:var(--txt)}
+.t5g.main{border-color:#ff8a5c;background:#ff8a5c1f}.t5g.sin{border-color:var(--red);background:#e74c3c22}
+.t5g em{font-style:normal;font-weight:normal;color:var(--mut)}.t5g small{opacity:.7}
+.t5rec{font-family:var(--mono);font-size:10px;font-weight:bold;color:var(--red);margin-top:4px}
+.t5tl{position:relative;height:24px}.t5tl .ax{position:absolute;left:0;right:0;top:11px;height:2px;background:var(--brd)}
+.t5tl .ep{position:absolute;top:7px;height:10px;min-width:10px;background:#ff8a5c}.t5tl .ep.sin{background:var(--red)}.t5tl .ep.open{background:repeating-linear-gradient(45deg,#ff8a5c 0 4px,#ffc2a8 4px 8px)}
+.t5ax{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--mut)}
+.t5fr{font-family:var(--mono);font-size:12px;font-weight:bold;color:var(--txt)}.t5fr span{font-weight:normal;color:var(--mut)}
+.t5dt{display:flex;flex-wrap:wrap;gap:3px 10px;font-family:var(--mono);font-size:10px;color:var(--mut);margin-top:3px}.t5dt b{color:var(--txt)}
+.t5gap{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-family:var(--mono);font-size:11px;color:var(--txt)}
+.t5gap i{font-style:normal;padding:2px 7px;border:1px solid var(--brd);font-weight:bold}.t5gap i.min{border-color:var(--red);color:var(--red)}.t5gap s{text-decoration:none;color:var(--mut)}
+.t5cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.t5cols{grid-template-columns:1fr}}
 .stat-nums{font-family:var(--mono);font-size:10px;color:var(--txt);white-space:nowrap;}
 .stat-nums span{color:var(--mut);}
 /* LOG MOVIMENTI */
@@ -1621,6 +1644,7 @@ body.compact .stallid,body.compact .stall .stallid,body.fontg.compact .stall .st
       <button class="mbtn pri" onclick="printStatFermi()" style="padding:5px 14px;font-size:11px;">📄 STAMPA REPORT</button>
     </div>
     <div id="stat-summary"></div>
+    <div id="stat-top" style="margin-top:14px;"></div>
     <div id="stat-bars" style="margin-top:14px;"></div>
   </div>
   <div class="mfoot">
@@ -2828,7 +2852,7 @@ function saveV(){
         persist();refresh();
         const st=gStato(stato);
         addLog('fermo',`Vet. ${num} → ${st.nome}${motivo?' — '+motivo:''}`,{vid:vidLocked,stato});
-        if(isFermaStatNuovo) statFermoStart(vidLocked,num,mod);
+        if(isFermaStatNuovo) statFermoStart(vidLocked,num,mod,motivo);
         bigNotify('stato',vidLocked,null,{statoId:stato});
         broadcastEvent('stato',vidLocked,null,{statoId:stato});
         sendTelegram(`🚨 <b>IL MAURELIO</b>\nVet. <b>${num}</b> (${mod})\n● Nuovo stato: <b>${st.nome}</b>${motivo?'\n📝 '+motivo:''}`);
@@ -4085,9 +4109,29 @@ STAT_FERMI_REF.on('value', snap=>{
   if(document.getElementById('mstat').style.display!=='none') statRender();
 });
 
-function statFermoStart(vid, targa, model){
+// avvisi SAP IW28 importati da Aurora: danno la tipologia del fermo (descrizione + CLavResp)
+let sapAvvisi = {};
+db.ref('depotrack_sap_avvisi').on('value', snap=>{
+  sapAvvisi = snap.val()||{};
+  if(document.getElementById('mstat').style.display!=='none') statRender();
+}, ()=>{});
+function sfTipo(g){
+  if(!g||!g.l||!g.l.length) return null;
+  const l=g.l.slice().sort((a,b)=>(b.sin?1:0)-(a.sin?1:0)||(b.f?1:0)-(a.f?1:0)||(b.d||0)-(a.d||0))[0], o={};
+  if(l.descr) o.descr=String(l.descr).slice(0,120);
+  if(l.clav||g.clav) o.clav=String(l.clav||g.clav).slice(0,40);
+  if(l.avv) o.avv=String(l.avv).slice(0,20);
+  if(l.sin||g.sin) o.sin=true;
+  return (o.descr||o.clav)?o:null;
+}
+function statFermoStart(vid, targa, model, motivo, keep){
   const key='sf_'+Date.now()+'_'+Math.random().toString(36).slice(2,6);
   const entry={vid, targa, model, startTs:Date.now(), endTs:null, durationMs:null};
+  const tp = keep ? null : sfTipo(sapAvvisi.v && sapAvvisi.v[String(targa).trim()]);
+  if(tp) Object.assign(entry, tp);
+  if(motivo) entry.motivo=String(motivo).slice(0,80);
+  if(motivo && /incident|sinistr/i.test(motivo)) entry.sin=true;
+  if(keep) ['descr','clav','avv','motivo','sin'].forEach(x=>{ if(keep[x]) entry[x]=keep[x]; });
   statFermiEntries[key]=entry;
   STAT_FERMI_REF.child(key).set(entry);
 }
@@ -4938,6 +4982,62 @@ function fmtDur(ms){
   return m+'m';
 }
 
+function t5esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sfTipoEp(e){
+  if(e.descr||e.clav) return {descr:e.descr||'',clav:e.clav||'',sin:!!e.sin};
+  const g=sapAvvisi.v?sapAvvisi.v[String(e.targa).trim()]:null;let best=null,bd=1e15;
+  if(g&&g.l) g.l.forEach(a=>{ if(!a.d) return; const dd=e.startTs-a.d; if(dd<-86400000||dd>10*86400000) return; if(Math.abs(dd)<bd){bd=Math.abs(dd);best=a;} });
+  if(best) return {descr:best.descr||'',clav:best.clav||g.clav||'',sin:!!(best.sin||e.sin),stima:true};
+  if(e.motivo) return {descr:e.motivo,clav:'',sin:!!e.sin};
+  return {descr:'',clav:'',sin:!!e.sin};
+}
+function fmtGap(ms){ if(ms<0) ms=0; const d=ms/86400000; if(d<1) return Math.max(1,Math.round(ms/3600000))+' h'; return String(d<10?Math.round(d*10)/10:Math.round(d)).replace('.',',')+' gg'; }
+function fmtDM(ts){ const d=new Date(ts); return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2); }
+function fmtDMY(ts){ const d=new Date(ts); return fmtDM(ts)+'/'+d.getFullYear(); }
+function statTop(entries,days,n){
+  const now=Date.now(),by={};
+  entries.forEach(e=>{ (by[e.vid]=by[e.vid]||[]).push(e); });
+  return Object.values(by).map(l0=>{ const l=l0.slice().sort((a,b)=>a.startTs-b.startTs); let tot=0; l.forEach(e=>{ tot+=e.durationMs!=null?e.durationMs:(now-e.startTs); }); return {l,tot}; })
+    .filter(o=>o.l.length>=2).sort((a,b)=>b.l.length-a.l.length||b.tot-a.tot).slice(0,n||5).map(o=>{
+      const l=o.l,e0=l[0],last=l[l.length-1],ty={},tyO=[],gaps=[];let nSin=0;
+      l.forEach((e,i)=>{
+        const t=sfTipoEp(e),key=t.descr||t.clav||'Non registrato';
+        if(!ty[key]){ ty[key]={k:key,descr:t.descr,clav:t.clav,c:0,sin:false,stima:false}; tyO.push(ty[key]); }
+        ty[key].c++; if(t.sin){ ty[key].sin=true; nSin++; } if(t.stima) ty[key].stima=true;
+        if(i>0){ const p=l[i-1]; gaps.push(e.startTs-(p.endTs!=null?p.endTs:p.startTs)); }
+      });
+      tyO.sort((a,b)=>(b.k==='Non registrato'?-1:0)-(a.k==='Non registrato'?-1:0)||b.c-a.c);
+      const v=S.fleet.find(x=>x.id===e0.vid);
+      return {targa:e0.targa,model:e0.model||(v&&v.model)||'',n:l.length,tot:o.tot,l,tipi:tyO,nSin,gaps,
+        every:(last.startTs-e0.startTs)/(l.length-1),minGap:Math.min(...gaps),avgGap:gaps.reduce((s,x)=>s+x,0)/gaps.length,
+        from:days>0?now-days*86400000:e0.startTs,to:now};
+    });
+}
+function statTopHtml(T,days){
+  if(!T.length) return '';
+  const lab=days===1?'oggi':days===7?'in 7 giorni':days===30?'in 30 giorni':'da sempre';
+  const dur=e=>fmtDur(e.durationMs!=null?e.durationMs:(Date.now()-e.startTs));
+  return `<div class="t5h"><b>🔎 LE ${T.length} PIÙ FERMATE</b><span>con almeno 2 fermi ${lab}</span></div><div class="t5">`+T.map((r,i)=>{
+    const tipi=r.tipi.slice(0,3).map((t,j)=>`<span class="t5g${j===0&&t.k!=='Non registrato'?' main':''}${t.sin?' sin':''}" title="${t5esc(t.k)}">${t.clav&&t.descr?'<em>'+t5esc(t.clav)+'</em>':''}${t5esc(t.descr||t.clav||'Tipo non registrato')}${t.stima?' ≈':''} <small>×${t.c}</small></span>`).join('')+(r.tipi.length>3?`<span class="t5g">+${r.tipi.length-3}</span>`:'');
+    const rec=r.tipi[0]&&r.tipi[0].c>=2&&r.tipi[0].k!=='Non registrato'?`<div class="t5rec">⟲ STESSO GUASTO ${r.tipi[0].c} VOLTE${r.nSin?' · '+r.nSin+' SINISTRI':''}</div>`:(r.nSin?`<div class="t5rec">${r.nSin} SINISTRI</div>`:'');
+    const span=Math.max(1,r.to-r.from);
+    const tl=r.l.map(e=>{ const a=Math.max(0,(e.startTs-r.from)/span*100),b=Math.min(100,((e.endTs!=null?e.endTs:r.to)-r.from)/span*100);
+      return `<i class="ep${e.sin?' sin':''}${e.endTs==null?' open':''}" style="left:calc(${a.toFixed(2)}% - 5px);width:calc(${Math.max(0,b-a).toFixed(2)}% + 10px)" title="${fmtDMY(e.startTs)} · ${dur(e)}"></i>`; }).join('');
+    const dates=r.l.map(e=>`<span><b>${fmtDM(e.startTs)}</b> ${dur(e)}${e.endTs==null?' · in corso':''}</span>`).join('');
+    const gaps=r.gaps.map((g,j)=>(j?'<s>→</s>':'')+`<i${g===r.minGap&&r.gaps.length>1?' class="min"':''}>${fmtGap(g)}</i>`).join('');
+    return `<div class="t5c"><div class="t5top"><span class="t5rk">${i+1}</span><span class="t5n">${t5esc(r.targa)}</span><span class="t5m">${t5esc(r.model)}</span><span class="t5k"><b>${r.n}×</b>fermo ${fmtDur(r.tot)}</span></div>
+      <div><div class="t5l">Tipologia</div><div class="t5ty">${tipi}</div>${rec}</div>
+      <div class="t5cols"><div><div class="t5l">Quante volte</div><div class="t5fr">${r.n} fermi in ${fmtGap(r.to-r.l[0].startTs)} <span>· 1 ogni ${fmtGap(r.every)}</span></div><div class="t5dt">${dates}</div></div>
+      <div><div class="t5l">In servizio tra un fermo e l'altro</div><div class="t5gap">${gaps}</div><div class="t5dt"><span>media <b>${fmtGap(r.avgGap)}</b></span>${r.gaps.length>1?`<span>ricaduta più rapida <b>${fmtGap(r.minGap)}</b></span>`:''}</div></div></div>
+      <div><div class="t5tl"><span class="ax"></span>${tl}</div><div class="t5ax"><span>${fmtDM(r.from)}</span><span>oggi</span></div></div></div>`;
+  }).join('')+'</div>';
+}
+function statTopPrint(T){
+  if(!T.length) return '';
+  return `<h3 style="font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:4px 0 6px">Le ${T.length} più fermate</h3><table style="margin-bottom:16px"><thead><tr><th>Mezzo</th><th>Tipologia (da SAP)</th><th style="text-align:center">Fermi</th><th>Date</th><th>Frequenza</th><th>In servizio tra i fermi</th></tr></thead><tbody>`
+    +T.map(r=>`<tr><td><strong>${t5esc(r.targa)}</strong><div style="color:#888;font-size:9px">${t5esc(r.model)}</div></td><td>${r.tipi.slice(0,3).map(t=>(t.clav&&t.descr?'<span style="color:#888">'+t5esc(t.clav)+'</span> ':'')+'<b'+(t.sin?' style="color:#c62828"':'')+'>'+t5esc(t.descr||t.clav||'Non registrato')+(t.stima?' ≈':'')+'</b> ×'+t.c).join('<br>')}</td><td style="text-align:center">${r.n}</td><td>${r.l.map(e=>fmtDM(e.startTs)+(e.endTs==null?'*':'')).join(' · ')}</td><td>1 ogni ${fmtGap(r.every)}</td><td>${r.gaps.map(fmtGap).join(' → ')}<div style="color:#888;font-size:9px">media ${fmtGap(r.avgGap)}${r.gaps.length>1?' · min '+fmtGap(r.minGap):''}</div></td></tr>`).join('')
+    +`</tbody></table><div style="font-size:9px;color:#888;margin:-10px 0 14px">* fermo ancora in corso · ≈ tipologia stimata dall'avviso SAP aperto in quei giorni</div><h3 style="font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:4px 0 6px">Tutti i mezzi</h3>`;
+}
 function statSetPeriod(btn, days){
   _statPeriodDays = days;
   document.querySelectorAll('.stat-per').forEach(b=>b.classList.remove('on'));
@@ -4972,6 +5072,8 @@ function statRender(){
       <div><b>${top?top.targa:'—'}</b><span>${top?'PIÙ FERMATO · '+top.count+'×':'—'}</span></div>
     </div>` : '';
 
+  const topEl=document.getElementById('stat-top');
+  if(topEl) topEl.innerHTML=statTopHtml(statTop(entries,_statPeriodDays,5),_statPeriodDays);
   const wrap=document.getElementById('stat-bars');
   if(!rows.length){
     wrap.innerHTML='<div class="fermi-empty">Nessun fermo registrato in questo periodo</div>';
@@ -5058,6 +5160,7 @@ function printStatFermi(){
     <div class="sumcard"><b>${fmtDur(avgMs)}</b><span>Durata media</span></div>
     <div class="sumcard"><b>${top?top.targa:'—'}</b><span>${top?'Più fermato · '+top.count+'×':'—'}</span></div>
   </div>
+  ${statTopPrint(statTop(entries,_statPeriodDays,5))}
   <table>
     <thead><tr><th>Mezzo</th><th>Modello</th><th style="text-align:center;">N° fermi</th><th>Durata totale</th><th>Durata media</th></tr></thead>
     <tbody>${tblRows||'<tr><td colspan="5" style="text-align:center;color:#aaa;padding:20px;">Nessun fermo registrato in questo periodo</td></tr>'}</tbody>
@@ -5097,7 +5200,7 @@ function resetStatFermi(){
       return v && isFermaPura(v.stato);
     });
     STAT_FERMI_REF.set({}).then(()=>{
-      stillOpen.forEach(e=> statFermoStart(e.vid, e.targa, e.model));
+      stillOpen.forEach(e=> statFermoStart(e.vid, e.targa, e.model, null, e));
     });
     statFermiEntries={};
     statRender();
