@@ -1460,7 +1460,6 @@ function mix(a,b,t){var x=h2r(a),y=h2r(b);return 'rgb('+[0,1,2].map(function(i){
 function mixHex(a,b,t){var x=h2r(a),y=h2r(b);return '#'+[0,1,2].map(function(i){var v=Math.round(x[i]*(1-t)+y[i]*t);return (v<16?'0':'')+v.toString(16)}).join('')}
 function lum(h){var c=h2r(h).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
 function rgba(h,a){var x=h2r(h);return 'rgba('+x[0]+','+x[1]+','+x[2]+','+a+')'}
-var palFromCloud=false;/* palette salvata sull'account (depotrack_prefs/<uid>/pal) */
 function applyPal(i){
   var p=PALS[i]||PALS[0],r=document.documentElement.style,dark=lum(p[1])<.35;
   S.pal=i;
@@ -1474,7 +1473,6 @@ function applyPal(i){
   document.body.classList.toggle('ui-off',uk!=='aur');['notte','info','menta','corallo','tramonto'].forEach(function(k){document.body.classList.toggle('ui-'+k,uk===k)});
   $$('#uis .opt').forEach(function(o){o.classList.toggle('on',o.dataset.k===uk)});
   ls('da_pal',i);
-  if(ME.uid&&DB&&!palFromCloud)DB.ref('depotrack_prefs/'+ME.uid+'/pal').set(i).catch(function(){});
   $$('.pal').forEach(function(b,k){b.classList.toggle('on',k===i)});
 }
 function applyFont(i){
@@ -2296,11 +2294,7 @@ function onAuth(user){
     b.classList.remove('role-superuser','role-piazzale','role-officina');b.classList.add('authed','role-'+ME.role);
     resetInact();setupPresence();privOn();paintUser();setTimeout(kpiSnap,8000);setTimeout(kmRemCheck,4000);
     DB.ref('depotrack_log/'+nk('log')).set({ts:Date.now(),type:'accesso',txt:ME.name+' ha effettuato l\'accesso ('+ME.role.toUpperCase()+')'}).catch(function(){});
-    toast('Ciao '+ME.name+' · '+ME.role);
-    DB.ref('depotrack_prefs/'+user.uid+'/pal').once('value').then(function(ps){var v=ps.val();
-      if(v!=null&&PALS[+v]){if(+v!==S.pal){palFromCloud=true;applyPal(+v);palFromCloud=false}}
-      else DB.ref('depotrack_prefs/'+user.uid+'/pal').set(S.pal).catch(function(){});
-    }).catch(function(){});if(S.sel)openInsp(S.sel);
+    toast('Ciao '+ME.name+' · '+ME.role);if(S.sel)openInsp(S.sel);
   }).catch(function(err){toast('Errore verifica utente: '+err.message);AUTH.signOut()});
 }
 function paintUser(){
