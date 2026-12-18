@@ -526,6 +526,50 @@ body.dragging-stall .fab{display:none!important;}
 .stat-targa{font-family:var(--mono);font-weight:bold;font-size:12px;color:var(--txt);}
 .stat-barwrap{height:16px;background:var(--sur2);border:1px solid var(--brd);overflow:hidden;}
 .stat-bar{height:100%;background:#ff8a5c;min-width:2px;}
+#mstat{--sc-bg:var(--sur2);--sc-ln:var(--brd);--sc-mu:var(--mut);--sc-tx:var(--txt);--sc-r:4px}
+.sc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.sc-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:16px 0 8px}.sc-h b{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sc-tx)}.sc-h span{font-size:11px;color:var(--sc-mu)}
+.sc-empty{padding:22px 0;text-align:center;color:var(--sc-mu);font-size:13px}
+.sc-note{font-size:11px;color:var(--sc-mu);margin-top:8px}
+.mu{color:var(--sc-mu);font-weight:500}
+.sc-batt{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--sc-r);background:linear-gradient(90deg,#ffc20e2e,#ffc20e0a);box-shadow:inset 0 0 0 1px #ffc20e80;margin-top:4px}
+.sc-batt.zero{background:var(--sc-bg);box-shadow:inset 0 0 0 1px var(--sc-ln)}
+.sc-bi{font-size:30px;line-height:1}.sc-bt{flex:1;min-width:0}.sc-bt b{display:block;font-size:16px;color:var(--sc-tx)}.sc-bt span{font-size:12px;color:var(--sc-mu)}
+.sc-bn{display:block;font-size:11px;color:#c99400;margin-top:2px}.sc-bp{text-align:right}.sc-bp b{display:block;font-size:30px;line-height:1;color:#e0a800;font-weight:900}.sc-bp span{font-size:10px;color:var(--sc-mu);text-transform:uppercase;letter-spacing:.08em}
+.sc-cmp{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--sc-bg);color:var(--sc-mu);margin-bottom:6px}.sc-cmp.up{color:#e5533f;background:#e5533f1f}.sc-cmp.dn{color:#22a35a;background:#22a35a1f}
+.sc-tr{display:flex;align-items:flex-end;gap:2px;height:110px;padding:6px 0;border-bottom:1px solid var(--sc-ln)}
+.sc-tb{flex:1;min-width:3px;height:100%;display:flex;flex-direction:column-reverse}.sc-tb i{display:block;width:100%}
+.sc-tb i.o{background:#ff8a5c}.sc-tb i.s{background:#e5533f}.sc-tb i.b{background:#ffc20e}.sc-tb i:last-child{border-radius:3px 3px 0 0}
+.sc-tx{display:flex;justify-content:space-between;font-size:10px;color:var(--sc-mu);margin-top:3px}
+.sc-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--sc-mu);margin-top:6px}.sc-leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}.sc-leg i.b{background:#ffc20e}.sc-leg i.s{background:#e5533f}.sc-leg i.o{background:#ff8a5c}
+.sc-cats,.sc-mods{display:flex;flex-direction:column;gap:7px}
+.sc-cat,.sc-mod{display:grid;grid-template-columns:28px minmax(0,1.3fr) minmax(60px,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:var(--sc-r);background:var(--sc-bg)}
+.sc-mod{grid-template-columns:minmax(0,1.3fr) minmax(60px,1fr) auto}
+.sc-cat.batt{background:#ffc20e24;box-shadow:inset 0 0 0 1px #ffc20e80}
+.sc-ci{font-size:18px;text-align:center}
+.sc-cn,.sc-mn{min-width:0}.sc-cn b,.sc-mn b{display:block;font-size:13px;color:var(--sc-tx)}.sc-cn i,.sc-mn i{display:block;font-style:normal;font-size:11px;color:var(--sc-mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-cb{height:9px;border-radius:9px;background:var(--sc-ln);overflow:hidden}.sc-cb i{display:block;height:100%;border-radius:9px;background:#ff8a5c}.sc-cat.batt .sc-cb i{background:#ffc20e}
+.sc-cv{font-size:12px;color:var(--sc-mu);white-space:nowrap}.sc-cv b{color:var(--sc-tx);font-size:14px}
+.sc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.sc-chip{font:inherit;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--sc-ln);background:transparent;color:var(--sc-mu);cursor:pointer}.sc-chip.on{background:#ff8a5c26;border-color:#ff8a5c;color:var(--sc-tx)}
+.sc-sum{font-size:13px;color:var(--sc-mu);margin-bottom:8px}.sc-sum b{color:var(--sc-tx)}.sc-sum b.bad{color:#e5533f}
+.sc-rl,.sc-hl{display:flex;flex-direction:column;gap:7px}
+.sc-r{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-radius:var(--sc-r);background:var(--sc-bg);cursor:pointer}
+.sc-r.same{box-shadow:inset 0 0 0 1px #e5533f;background:#e5533f17}
+.sc-rn,.sc-sn{font-size:20px;font-weight:900;color:var(--sc-tx)}
+.sc-rt{min-width:0}.sc-rt b{display:block;font-size:13px;color:var(--sc-tx)}.sc-rt span{display:block;font-size:12px;color:var(--sc-mu);overflow:hidden;text-overflow:ellipsis}
+.sc-rg{font-size:10px;font-weight:800;letter-spacing:.06em;color:#e5533f;text-align:right}
+.sc-back{font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid var(--sc-ln);background:var(--sc-bg);color:var(--sc-tx);cursor:pointer;margin-bottom:12px}
+.sc-sh{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin-bottom:10px}.sc-sn{font-size:30px}.sc-sm{font-size:12px;color:var(--sc-mu)}.sc-sk{margin-left:auto;font-size:12px;color:var(--sc-mu)}.sc-sk b{color:var(--sc-tx);font-size:16px}
+.sc-he{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-radius:var(--sc-r);background:var(--sc-bg);border-left:3px solid #ff8a5c}
+.sc-he.sin{border-left-color:#e5533f}.sc-he.open{border-left-style:dashed}
+.sc-hd{font-size:11px;color:var(--sc-mu);line-height:1.35}.sc-hd b{display:block;font-size:13px;color:var(--sc-tx)}
+.sc-ht{min-width:0}.sc-ht b{display:block;font-size:13px;color:var(--sc-tx)}.sc-ht span{display:block;font-size:11px;color:var(--sc-mu)}
+.sc-hg{font-size:13px;font-weight:800;text-align:right;color:var(--sc-tx);line-height:1.1}.sc-hg i{font-style:normal;font-size:9px;font-weight:500;color:var(--sc-mu)}
+[data-hv]{cursor:pointer}
+@media(max-width:560px){.sc-cat{grid-template-columns:24px minmax(0,1fr) auto}.sc-cat .sc-cb{display:none}.sc-mod{grid-template-columns:minmax(0,1fr) auto}.sc-mod .sc-cb{display:none}.sc-he{grid-template-columns:78px minmax(0,1fr)}.sc-hg{grid-column:2;text-align:left}.sc-r{grid-template-columns:54px minmax(0,1fr)}.sc-rg{grid-column:2;text-align:left}}
+
+#mstat .mb [hidden]{display:none!important}
 .t5h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:4px 0 8px;font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--mut)}.t5h b{color:#ff8a5c;font-size:11px;letter-spacing:2px}
 .t5{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
 .t5c{background:var(--sur2);border:1px solid var(--brd);border-left:3px solid #ff8a5c;padding:10px 12px;display:grid;gap:8px}
@@ -1649,6 +1693,8 @@ body.compact .stallid,body.compact .stall .stallid,body.fontg.compact .stall .st
       <button class="mbtn pri" onclick="printStatFermi()" style="padding:5px 14px;font-size:11px;">📄 STAMPA REPORT</button>
     </div>
     <div id="stat-summary"></div>
+    <div class="sc-tabs" id="stat-tabs" style="margin-top:14px;"><button class="sc-chip" data-tab="pan">📊 Panoramica</button><button class="sc-chip" data-tab="top">🔎 Più fermate</button><button class="sc-chip" data-tab="rie">⟲ Rientri falliti</button><button class="sc-chip" data-tab="mod">🚌 Modelli</button><button class="sc-chip" data-tab="all">Tutti i mezzi</button></div>
+    <div id="stat-x"></div>
     <div id="stat-top" style="margin-top:14px;"></div>
     <div id="stat-bars" style="margin-top:14px;"></div>
   </div>
@@ -5030,7 +5076,7 @@ function statTopHtml(T,days){
       return `<i class="ep${e.sin?' sin':''}${e.endTs==null?' open':''}" style="left:calc(${a.toFixed(2)}% - 5px);width:calc(${Math.max(0,b-a).toFixed(2)}% + 10px)" title="${fmtDMY(e.startTs)} · ${dur(e)}"></i>`; }).join('');
     const dates=r.l.map(e=>`<span><b>${fmtDM(e.startTs)}</b> ${dur(e)}${e.endTs==null?' · in corso':''}</span>`).join('');
     const gaps=r.gaps.map((g,j)=>(j?'<s>→</s>':'')+`<i${g===r.minGap&&r.gaps.length>1?' class="min"':''}>${fmtGap(g)}</i>`).join('');
-    return `<div class="t5c"><div class="t5top"><span class="t5rk">${i+1}</span><span class="t5n">${t5esc(r.targa)}</span><span class="t5m">${t5esc(r.model)}</span><span class="t5k"><b>${r.n}×</b>fermo ${fmtDur(r.tot)}</span></div>
+    return `<div class="t5c" data-hv="${t5esc(r.l[0].vid)}|${t5esc(r.targa)}"><div class="t5top"><span class="t5rk">${i+1}</span><span class="t5n">${t5esc(r.targa)}</span><span class="t5m">${t5esc(r.model)}</span><span class="t5k"><b>${r.n}×</b>fermo ${fmtDur(r.tot)}</span></div>
       <div><div class="t5l">Tipologia</div><div class="t5ty">${tipi}</div>${rec}</div>
       <div class="t5cols"><div><div class="t5l">Quante volte</div><div class="t5fr">${r.n} fermi in ${fmtGap(r.to-r.l[0].startTs)} <span>· 1 ogni ${fmtGap(r.every)}</span></div><div class="t5dt">${dates}</div></div>
       <div><div class="t5l">In servizio tra un fermo e l'altro</div><div class="t5gap">${gaps}</div><div class="t5dt"><span>media <b>${fmtGap(r.avgGap)}</b></span>${r.gaps.length>1?`<span>ricaduta più rapida <b>${fmtGap(r.minGap)}</b></span>`:''}</div></div></div>
@@ -5041,7 +5087,7 @@ function statTopPrint(T){
   if(!T.length) return '';
   return `<h3 style="font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:4px 0 6px">Le ${T.length} più fermate</h3><table style="margin-bottom:16px"><thead><tr><th>Mezzo</th><th>Tipologia (da SAP)</th><th style="text-align:center">Fermi</th><th>Date</th><th>Frequenza</th><th>In servizio tra i fermi</th></tr></thead><tbody>`
     +T.map(r=>`<tr><td><strong>${t5esc(r.targa)}</strong><div style="color:#888;font-size:9px">${t5esc(r.model)}</div></td><td>${r.tipi.slice(0,3).map(t=>(t.clav&&t.descr?'<span style="color:#888">'+t5esc(t.clav)+'</span> ':'')+'<b'+(t.sin?' style="color:#c62828"':'')+'>'+t5esc(t.descr||t.clav||'Non registrato')+(t.stima?' ≈':'')+'</b> ×'+t.c).join('<br>')}</td><td style="text-align:center">${r.n}</td><td>${r.l.map(e=>fmtDM(e.startTs)+(e.endTs==null?'*':'')).join(' · ')}</td><td>1 ogni ${fmtGap(r.every)}</td><td>${r.gaps.map(fmtGap).join(' → ')}<div style="color:#888;font-size:9px">media ${fmtGap(r.avgGap)}${r.gaps.length>1?' · min '+fmtGap(r.minGap):''}</div></td></tr>`).join('')
-    +`</tbody></table><div style="font-size:9px;color:#888;margin:-10px 0 14px">* fermo ancora in corso · ≈ tipologia stimata dall'avviso SAP aperto in quei giorni</div><h3 style="font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:4px 0 6px">Tutti i mezzi</h3>`;
+    +`</tbody></table><div style="font-size:9px;color:#888;margin:-10px 0 14px">* fermo ancora in corso · ≈ tipologia stimata dall'avviso SAP aperto in quei giorni</div>`;
 }
 function statSetPeriod(btn, days){
   _statPeriodDays = days;
@@ -5050,14 +5096,179 @@ function statSetPeriod(btn, days){
   statRender();
 }
 
-function statRender(){
+/* ---------- Statistiche fermi: categorie guasti, andamento, rientri falliti, modelli, storia mezzo (comune ad Aurora e DepoTrack) ---------- */
+var SC_CAT=[
+  ['batt','🔋','Batterie di trazione',/trazion|alta\s*tension|\bhv\b|pacco\s*batter|cell[ae]\b|\bbms\b|modul[oi]\s*batter|batteri[ae]\s*(di\s*)?trazion/i],
+  ['elettr','⚡','Impianto elettrico e ricarica',/24\s*v|serviz|ausiliar|avviament|batteria\s*tampone/i],
+  ['battn','🔋','Batterie (trazione o 24V non indicato)',/batter|accumulat/i],
+  ['porte','🚪','Porte',/\bport[ae]\b|porte|portell|rampa|pedan/i],
+  ['clima','❄️','Clima e riscaldamento',/clim|condiz|riscald|a\/c|hvac|aria cond|ventil|webasto|spheros/i],
+  ['freni','🛑','Freni',/fren|\babs\b|\bebs\b|pastigl|disch|pinz/i],
+  ['elettr','⚡','Impianto elettrico e ricarica',/elettr|ricaric|pantograf|inverter|alternat|cablagg|fusibil|luci|fari|centralin|display|indicator|obliter|\bcan\b|spia/i],
+  ['motore','⚙️','Motore e trasmissione',/motor|cambio|olio|turbo|radiat|raffredd|trasmiss|frizion|iniett|gasolio|adblue|scaric|cinghi|acqua/i],
+  ['sosp','🛞','Sospensioni, sterzo, ruote',/sospens|ammortizz|balestr|soffiett|sterz|pneum|gomm|ruot|forat|cerchi/i],
+  ['carr','🚧','Carrozzeria e sinistri',/urt|sinistr|incident|vetr|cristall|specchi|carrozz|paraurt|graffi|vandal/i]
+];
+function scCat(t){
+  var s=((t&&t.descr)||'')+' '+((t&&t.man)?'':'');
+  if(t&&t.descr){for(var i=0;i<SC_CAT.length;i++)if(SC_CAT[i][3].test(t.descr))return {k:SC_CAT[i][0],ic:SC_CAT[i][1],nm:SC_CAT[i][2]}}
+  if(t&&t.sin)return {k:'carr',ic:'🚧',nm:'Carrozzeria e sinistri'};
+  if(t&&t.descr)return {k:'altro',ic:'🔧',nm:'Altri guasti'};
+  return {k:'nd',ic:'·',nm:'Non classificati'};
+}
+function scEsc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function scDur(ms){if(!ms||ms<0)return '0m';var tm=Math.round(ms/60000),h=Math.floor(tm/60),m=tm%60;if(h>=24)return Math.floor(h/24)+'g '+(h%24)+'h';if(h>0)return h+'h '+m+'m';return m+'m'}
+function scGG(ms){var d=ms/86400000;return (d<10?Math.round(d*10)/10:Math.round(d)).toString().replace('.',',')}
+function scDM(ts){var d=new Date(ts);return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)}
+function scDMY(ts){return scDM(ts)+'/'+new Date(ts).getFullYear()}
+function scLen(e,now){return e.durationMs!=null?e.durationMs:((now||Date.now())-e.startTs)}
+function scHv(e){return ' data-hv="'+scEsc(e.vid)+'|'+scEsc(e.targa)+'"'}
+/* ---- PANORAMICA: categorie + andamento ---- */
+function scCats(entries,tipoEp){
+  var now=Date.now(),by={},tot=entries.length,totMs=0;
+  entries.forEach(function(e){var t=tipoEp(e),c=scCat(t),b=by[c.k]||(by[c.k]={k:c.k,ic:c.ic,nm:c.nm,n:0,ms:0,veh:{},sin:0,top:{}});
+    var l=scLen(e,now);b.n++;b.ms+=l;totMs+=l;b.veh[e.vid]=1;if(t.sin)b.sin++;if(t.descr){b.top[t.descr]=(b.top[t.descr]||0)+1}});
+  var rows=Object.keys(by).map(function(k){var b=by[k];b.nv=Object.keys(b.veh).length;b.tops=Object.keys(b.top).sort(function(x,y){return b.top[y]-b.top[x]}).slice(0,3);return b})
+    .sort(function(a,b){return (a.k==='nd')-(b.k==='nd')||(b.k==='batt')-(a.k==='batt')||b.n-a.n});
+  return {rows:rows,tot:tot,totMs:totMs};
+}
+function scPanoramica(entries,prev,days,tipoEp){
+  if(!entries.length)return '<div class="sc-empty">Nessun fermo registrato in questo periodo</div>';
+  var C=scCats(entries,tipoEp),bt=null,nd=null,cl=0;C.rows.forEach(function(r){if(r.k==='batt')bt=r;if(r.k==='nd')nd=r;else cl+=r.n});
+  var h='';
+  /* riquadro batterie */
+  var bn=null;C.rows.forEach(function(r){if(r.k==='battn')bn=r});
+  h+='<div class="sc-batt'+(bt?'':' zero')+'"><div class="sc-bi">🔋</div><div class="sc-bt"><b>Batterie di trazione</b><span>'+(bt?bt.n+' fermi su '+C.tot+' · '+bt.nv+(bt.nv===1?' mezzo':' mezzi')+' · '+scDur(bt.ms)+' di fermo':'Nessun fermo per batterie di trazione nel periodo')+'</span>'+(bn?'<span class="sc-bn">+ '+bn.n+(bn.n===1?' fermo':' fermi')+' "batteria" senza indicare se trazione o 24V</span>':'')+'</div><div class="sc-bp"><b>'+(bt&&cl?Math.round(bt.n/cl*100):0)+'%</b><span>dei fermi classificati</span></div></div>';
+  /* andamento */
+  h+=scTrend(entries,prev,days,tipoEp);
+  /* categorie */
+  var mx=0;C.rows.forEach(function(r){if(r.k!=='nd'&&r.n>mx)mx=r.n});
+  h+='<div class="sc-h"><b>Per tipo di guasto</b><span>'+(cl?cl+' fermi classificati'+(nd?' · '+nd.n+' senza tipologia':''):'')+'</span></div><div class="sc-cats">';
+  C.rows.forEach(function(r){
+    if(r.k==='nd')return;
+    h+='<div class="sc-cat'+(r.k==='batt'?' batt':'')+'"><span class="sc-ci">'+r.ic+'</span><span class="sc-cn"><b>'+scEsc(r.nm)+'</b><i>'+r.tops.map(scEsc).join(' · ')+'</i></span><span class="sc-cb"><i style="width:'+Math.max(3,Math.round(r.n/mx*100))+'%"></i></span><span class="sc-cv"><b>'+r.n+'</b> · '+Math.round(r.n/cl*100)+'% · '+scDur(r.ms)+'</span></div>';
+  });
+  if(!cl)h+='<div class="sc-note">I fermi di questo periodo non hanno ancora la tipologia: si riempie dai prossimi fermi e import IW28.</div>';
+  h+='</div>';
+  if(nd&&cl)h+='<div class="sc-note">'+nd.n+' fermi senza tipologia (registrati prima che venisse salvata, o senza avviso SAP).</div>';
+  return h;
+}
+function scTrend(entries,prev,days,tipoEp){
+  var now=Date.now(),D=86400000;
+  if(days===1)return '';
+  var step=D,nb,start;
+  if(days>0){nb=days;start=now-days*D}else{var first=Math.min.apply(null,entries.map(function(e){return e.startTs}));step=7*D;nb=Math.min(26,Math.max(1,Math.ceil((now-first)/step)));start=now-nb*step}
+  var B=[];for(var i=0;i<nb;i++)B.push({b:0,s:0,o:0,t:start+i*step});
+  entries.forEach(function(e){var i=Math.floor((e.startTs-start)/step);if(i<0||i>=nb)return;var t=tipoEp(e),c=scCat(t);if(c.k==='batt')B[i].b++;else if(t.sin||c.k==='carr')B[i].s++;else B[i].o++});
+  var mx=1;B.forEach(function(x){mx=Math.max(mx,x.b+x.s+x.o)});
+  var cmp='';
+  if(days>0&&prev){var p=prev.length,n=entries.length;cmp=p?'<span class="sc-cmp '+(n>p?'up':n<p?'dn':'')+'">'+(n>p?'▲ +':n<p?'▼ ':'= ')+(p?Math.round((n-p)/p*100):0)+'% rispetto ai '+days+' giorni prima ('+p+')</span>':'<span class="sc-cmp">nessun dato del periodo precedente</span>'}
+  var h='<div class="sc-h"><b>Andamento</b><span>fermi '+(step===D?'al giorno':'a settimana')+'</span></div>'+(cmp?'<div>'+cmp+'</div>':'')+'<div class="sc-tr">';
+  B.forEach(function(x){var tt=x.b+x.s+x.o;h+='<span class="sc-tb" title="'+(step===D?scDM(x.t):'sett. dal '+scDM(x.t))+' · '+tt+' fermi'+(x.b?' ('+x.b+' batterie di trazione)':'')+'"><i class="o" style="height:'+(x.o/mx*100)+'%"></i><i class="s" style="height:'+(x.s/mx*100)+'%"></i><i class="b" style="height:'+(x.b/mx*100)+'%"></i></span>'});
+  h+='</div><div class="sc-tx"><span>'+scDM(start)+'</span><span>oggi</span></div><div class="sc-leg"><span><i class="b"></i>Batterie di trazione</span><span><i class="s"></i>Sinistri / carrozzeria</span><span><i class="o"></i>Altri</span></div>';
+  return h;
+}
+/* ---- RIENTRI FALLITI: rifermo entro N giorni dal rientro ---- */
+function scRientriData(entries,soglia,tipoEp){
+  var by={},R=[];entries.forEach(function(e){(by[e.vid]=by[e.vid]||[]).push(e)});
+  Object.keys(by).forEach(function(k){var l=by[k].sort(function(a,b){return a.startTs-b.startTs});
+    for(var i=1;i<l.length;i++){var p=l[i-1],e=l[i];if(p.endTs==null)continue;var g=e.startTs-p.endTs;if(g<0||g>soglia*86400000)continue;
+      var tp=tipoEp(p),te=tipoEp(e),same=!!(tp.descr&&te.descr&&tp.descr===te.descr),sameC=scCat(tp).k===scCat(te).k&&scCat(tp).k!=='nd';
+      R.push({p:p,e:e,g:g,tp:tp,te:te,same:same,sameC:sameC})}});
+  return R.sort(function(a,b){return (b.same-a.same)||(b.sameC-a.sameC)||a.g-b.g});
+}
+function scRientri(entries,soglia,tipoEp){
+  var R=scRientriData(entries,soglia,tipoEp),ns=R.filter(function(r){return r.same}).length;
+  var h='<div class="sc-h"><b>Rientri falliti</b><span>rifermati entro '+soglia+(soglia===1?' giorno':' giorni')+' dal rientro</span></div>';
+  h+='<div class="sc-chips">'+[1,3,7].map(function(d){return '<button class="sc-chip'+(d===soglia?' on':'')+'" data-rs="'+d+'">'+d+(d===1?' giorno':' giorni')+'</button>'}).join('')+'</div>';
+  if(!R.length)return h+'<div class="sc-empty">Nessun mezzo rifermato entro '+soglia+(soglia===1?' giorno':' giorni')+' 👍</div>';
+  h+='<div class="sc-sum"><b>'+R.length+'</b> rientri falliti'+(ns?' · <b class="bad">'+ns+'</b> con lo stesso guasto (riparazione che non ha tenuto)':'')+'</div><div class="sc-rl">';
+  R.forEach(function(r){
+    var nm=function(t){return t.descr?scEsc(t.descr):'<span class="mu">tipo non registrato</span>'};
+    h+='<div class="sc-r'+(r.same?' same':'')+'"'+scHv(r.e)+'><span class="sc-rn">'+scEsc(r.e.targa)+'</span><span class="sc-rt"><b>Rientrata il '+scDM(r.p.endTs)+', di nuovo ferma dopo '+(r.g<86400000?Math.max(1,Math.round(r.g/3600000))+' ore':scGG(r.g)+' gg')+'</b>'
+      +'<span>prima: '+nm(r.tp)+' → poi: '+nm(r.te)+'</span></span><span class="sc-rg">'+(r.same?'STESSO GUASTO':r.sameC?'stessa categoria':'')+'</span></div>';
+  });
+  return h+'</div>';
+}
+/* ---- MODELLI: fermi ogni 10 mezzi della serie ---- */
+function scModelliData(entries,fleet,tipoEp){
+  var now=Date.now(),M={},mOf={};
+  fleet.forEach(function(v){var m=(v.model||'—').trim()||'—';mOf[v.id]=m;(M[m]||(M[m]={m:m,nv:0,n:0,ms:0,b:0,veh:{}})).nv++});
+  entries.forEach(function(e){var m=mOf[e.vid]||(e.model||'—').trim()||'—';var b=M[m]||(M[m]={m:m,nv:0,n:0,ms:0,b:0,veh:{}});b.n++;b.ms+=scLen(e,now);b.veh[e.vid]=1;if(scCat(tipoEp(e)).k==='batt')b.b++});
+  return Object.keys(M).map(function(k){var b=M[k];b.nvF=Object.keys(b.veh).length;b.rate=b.nv?b.n/b.nv*10:null;return b})
+    .filter(function(b){return b.n>0}).sort(function(a,b){return (b.rate||0)-(a.rate||0)||b.n-a.n});
+}
+function scModelli(entries,fleet,tipoEp){
+  var R=scModelliData(entries,fleet,tipoEp);
+  var h='<div class="sc-h"><b>Per modello</b><span>fermi ogni 10 mezzi della serie</span></div>';
+  if(!R.length)return h+'<div class="sc-empty">Nessun fermo registrato in questo periodo</div>';
+  var mx=0;R.forEach(function(r){if((r.rate||0)>mx)mx=r.rate});
+  h+='<div class="sc-mods">';
+  R.forEach(function(r){h+='<div class="sc-mod"><span class="sc-mn"><b>'+scEsc(r.m)+'</b><i>'+(r.nv?r.nv+' mezzi in flotta · ':'')+r.nvF+' fermati · '+r.n+' fermi'+(r.b?' · 🔋 '+r.b+' trazione':'')+'</i></span><span class="sc-cb"><i style="width:'+(r.rate!=null&&mx?Math.max(3,Math.round(r.rate/mx*100)):3)+'%"></i></span><span class="sc-cv"><b>'+(r.rate!=null?(Math.round(r.rate*10)/10).toString().replace('.',','):'—')+'</b> ogni 10 · '+(r.nv?scDur(r.ms/r.nv)+'/mezzo':scDur(r.ms))+'</span></div>'});
+  return h+'</div><div class="sc-note">Il numero rapportato alla serie dice quale modello si ferma davvero di più, anche se in flotta ce ne sono pochi.</div>';
+}
+/* ---- STORIA DEL MEZZO (fermi attuali + archiviati) ---- */
+function scStoriaEps(vid,targa,live,arch){
+  var A=[];Object.keys(arch||{}).forEach(function(k){var a=arch[k];Object.keys(a&&a.entries||{}).forEach(function(x){var e=a.entries[x];if(e&&(e.vid===vid||String(e.targa)===String(targa)))A.push(Object.assign({},e,{_sv:a.savedAt}))})});
+  var L=live.filter(function(e){return e&&(e.vid===vid||String(e.targa)===String(targa))});
+  /* un fermo ancora in corso quando si è svuotato prosegue in un nuovo episodio: li riunisco */
+  L.forEach(function(e){var j=-1;A.forEach(function(a,i){if(a.ancoraInCorso&&Math.abs(e.startTs-a._sv)<10*60000)j=i});if(j>-1){var a=A.splice(j,1)[0];e=Object.assign({},e,{startTs:a.startTs,durationMs:e.endTs!=null?e.endTs-a.startTs:null});['descr','clav','motivo','sin'].forEach(function(f){if(!e[f]&&a[f])e[f]=a[f]})}A.push(e)});
+  var seen={};return A.filter(function(e){var k=e.startTs+'|'+e.vid;if(seen[k])return false;seen[k]=1;return true}).sort(function(a,b){return b.startTs-a.startTs});
+}
+function scStoria(vid,targa,model,eps,tipoEp){
+  var now=Date.now(),tot=0,cats={};eps.forEach(function(e){tot+=scLen(e,now);var c=scCat(tipoEp(e));if(c.k!=='nd')cats[c.nm]=(cats[c.nm]||0)+1});
+  var h='<button class="sc-back" data-back="1">← Torna alle statistiche</button><div class="sc-sh"><span class="sc-sn">'+scEsc(targa)+'</span><span class="sc-sm">'+scEsc(model||'')+'</span><span class="sc-sk"><b>'+eps.length+'</b> fermi da sempre · '+scDur(tot)+' di fermo</span></div>';
+  var ck=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]});
+  if(ck.length)h+='<div class="sc-chips">'+ck.map(function(k){return '<span class="sc-chip on">'+scEsc(k)+' ×'+cats[k]+'</span>'}).join('')+'</div>';
+  if(!eps.length)return h+'<div class="sc-empty">Nessun fermo registrato per questo mezzo</div>';
+  h+='<div class="sc-hl">';
+  eps.forEach(function(e,i){var t=tipoEp(e),c=scCat(t),nx=eps[i+1],gap=nx&&nx.endTs!=null?e.startTs-nx.endTs:null;
+    h+='<div class="sc-he'+(e.endTs==null?' open':'')+(t.sin?' sin':'')+'"><span class="sc-hd"><b>'+scDMY(e.startTs)+'</b>'+(e.endTs!=null?'→ '+scDM(e.endTs):'in corso')+'</span><span class="sc-ht"><b>'+(c.k!=='nd'?c.ic+' ':'')+(t.descr?scEsc(t.descr):'<span class="mu">tipo non registrato</span>')+(t.stima?' ≈':'')+'</b><span>'+(t.clav?scEsc(t.clav)+' · ':'')+'fermo '+scDur(scLen(e,now))+(t.sin?' · SINISTRO':'')+(e.motivo&&e.motivo!==t.descr?' · 📝 '+scEsc(e.motivo):'')+(e._sv?' · archiviato':'')+'</span></span>'+(gap!=null?'<span class="sc-hg">'+scGG(Math.max(0,gap))+' gg<br><i>dal fermo prima</i></span>':'')+'</div>'});
+  return h+'</div>';
+}
+/* ---- REPORT ---- */
+function scReport(entries,days,fleet,tipoEp){
+  var C=scCats(entries,tipoEp),R=scRientriData(entries,3,tipoEp),M=scModelliData(entries,fleet,tipoEp),cl=0;C.rows.forEach(function(r){if(r.k!=='nd')cl+=r.n});
+  var H=function(t){return '<h3 style="font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:14px 0 6px">'+t+'</h3>'};
+  var h=H('Per tipo di guasto')+'<table><thead><tr><th>Categoria</th><th>Guasti più frequenti</th><th style="text-align:center">Fermi</th><th style="text-align:center">% classificati</th><th>Fermo totale</th><th style="text-align:center">Mezzi</th></tr></thead><tbody>'
+    +C.rows.map(function(r){return '<tr'+(r.k==='batt'?' style="background:#fff6d6"':'')+'><td><b>'+r.ic+' '+scEsc(r.nm)+'</b></td><td>'+r.tops.map(scEsc).join(' · ')+'</td><td style="text-align:center">'+r.n+'</td><td style="text-align:center">'+(r.k==='nd'||!cl?'—':Math.round(r.n/cl*100)+'%')+'</td><td>'+scDur(r.ms)+'</td><td style="text-align:center">'+r.nv+'</td></tr>'}).join('')+'</tbody></table>';
+  h+=H('Rientri falliti (rifermo entro 3 giorni)')+(R.length?'<table><thead><tr><th>Mezzo</th><th>Rientro</th><th>Rifermo dopo</th><th>Guasto prima</th><th>Guasto dopo</th><th></th></tr></thead><tbody>'+R.map(function(r){return '<tr><td><b>'+scEsc(r.e.targa)+'</b></td><td>'+scDM(r.p.endTs)+'</td><td>'+(r.g<86400000?Math.max(1,Math.round(r.g/3600000))+' h':scGG(r.g)+' gg')+'</td><td>'+scEsc(r.tp.descr||'—')+'</td><td>'+scEsc(r.te.descr||'—')+'</td><td>'+(r.same?'<b style="color:#c62828">STESSO GUASTO</b>':'')+'</td></tr>'}).join('')+'</tbody></table>':'<div style="color:#888">Nessuno</div>');
+  h+=H('Per modello')+'<table><thead><tr><th>Modello</th><th style="text-align:center">In flotta</th><th style="text-align:center">Fermi</th><th style="text-align:center">Ogni 10 mezzi</th><th style="text-align:center">Batterie trazione</th><th>Fermo per mezzo</th></tr></thead><tbody>'+M.map(function(r){return '<tr><td><b>'+scEsc(r.m)+'</b></td><td style="text-align:center">'+(r.nv||'—')+'</td><td style="text-align:center">'+r.n+'</td><td style="text-align:center">'+(r.rate!=null?(Math.round(r.rate*10)/10).toString().replace('.',','):'—')+'</td><td style="text-align:center">'+(r.b||'')+'</td><td>'+(r.nv?scDur(r.ms/r.nv):'—')+'</td></tr>'}).join('')+'</tbody></table>';
+  return h;
+}
+
+let STAT_TAB='pan',STAT_RS=3,STAT_HV=null;
+function statFleet(){ return (S.fleet||[]).map(v=>({id:v.id,model:v.model||''})); }
+function statLive(){ return Object.values(statFermiEntries).filter(Boolean); }
+function statPrev(days){ if(!(days>0)) return null; const a=Date.now()-2*days*86400000,b=Date.now()-days*86400000; return statLive().filter(e=>e.startTs>=a&&e.startTs<b); }
+function statTabs(){
+  const now=Date.now(), cutoff=_statPeriodDays>0?now-_statPeriodDays*86400000:0, en=statLive().filter(e=>e.startTs>=cutoff);
+  const g=id=>document.getElementById(id), top=g('stat-top'), bars=g('stat-bars'), x=g('stat-x');
+  document.querySelectorAll('#stat-tabs [data-tab]').forEach(c=>c.classList.toggle('on',c.dataset.tab===STAT_TAB));
+  top.hidden=bars.hidden=x.hidden=true; g('stat-tabs').hidden=!!STAT_HV; g('stat-summary').hidden=!!STAT_HV;
+  if(STAT_HV){ x.hidden=false; const v=(S.fleet||[]).find(f=>f.id===STAT_HV.vid);
+    x.innerHTML=scStoria(STAT_HV.vid,STAT_HV.targa,v?v.model:'',scStoriaEps(STAT_HV.vid,STAT_HV.targa,statLive(),archStatList||{}),sfTipoEp); return; }
+  if(STAT_TAB==='top'){ top.hidden=false; if(!top.innerHTML.trim()) top.innerHTML='<div class="sc-empty">Nessun mezzo con almeno 2 fermi in questo periodo</div>'; }
+  else if(STAT_TAB==='all'){ bars.hidden=false; }
+  else { x.hidden=false; x.innerHTML = STAT_TAB==='rie'?scRientri(en,STAT_RS,sfTipoEp):STAT_TAB==='mod'?scModelli(en,statFleet(),sfTipoEp):scPanoramica(en,statPrev(_statPeriodDays),_statPeriodDays,sfTipoEp); }
+}
+(document.querySelector('#mstat .mb')||document).addEventListener('click',ev=>{
+  const t=ev.target.closest&&ev.target.closest('#mstat [data-tab],#mstat [data-rs],#mstat [data-hv],#mstat [data-back]'); if(!t) return;
+  if(t.dataset.tab){ STAT_TAB=t.dataset.tab; STAT_HV=null; }
+  else if(t.dataset.rs){ STAT_RS=+t.dataset.rs; }
+  else if(t.dataset.back){ STAT_HV=null; }
+  else if(t.dataset.hv){ const p=t.dataset.hv.split('|'); STAT_HV={vid:p[0],targa:p.slice(1).join('|')}; }
+  statTabs(); const mb=document.querySelector('#mstat .mb'); if(mb) mb.scrollTop=0;
+});
+function statRender(){ statRenderBase(); statTabs(); }
+function statRenderBase(){
   const now = Date.now();
   const cutoff = _statPeriodDays>0 ? now-_statPeriodDays*86400000 : 0;
   const entries = Object.values(statFermiEntries).filter(e=>e&&e.startTs>=cutoff);
 
   const byVid={};
   entries.forEach(e=>{
-    if(!byVid[e.vid]) byVid[e.vid]={targa:e.targa,count:0,totalMs:0};
+    if(!byVid[e.vid]) byVid[e.vid]={vid:e.vid,targa:e.targa,count:0,totalMs:0};
     const dur = e.durationMs!=null ? e.durationMs : (now-e.startTs); // un fermo ancora in corso conta fino ad ora
     byVid[e.vid].count++;
     byVid[e.vid].totalMs+=dur;
@@ -5086,7 +5297,7 @@ function statRender(){
   }
   wrap.innerHTML = rows.map(r=>{
     const pct = Math.max(2, Math.round(r.count/maxCount*100));
-    return `<div class="stat-row">
+    return `<div class="stat-row" data-hv="${t5esc(r.vid)}|${t5esc(r.targa)}">
       <div class="stat-targa">${r.targa}</div>
       <div class="stat-barwrap"><div class="stat-bar" style="width:${pct}%"></div></div>
       <div class="stat-nums"><b>${r.count}</b> fermi <span>· media ${fmtDur(r.totalMs/r.count)}</span></div>
@@ -5165,7 +5376,7 @@ function printStatFermi(){
     <div class="sumcard"><b>${fmtDur(avgMs)}</b><span>Durata media</span></div>
     <div class="sumcard"><b>${top?top.targa:'—'}</b><span>${top?'Più fermato · '+top.count+'×':'—'}</span></div>
   </div>
-  ${statTopPrint(statTop(entries,_statPeriodDays,5))}
+  ${statTopPrint(statTop(entries,_statPeriodDays,5))}${scReport(entries,_statPeriodDays,statFleet(),sfTipoEp)}<h3 style="font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:14px 0 6px">Tutti i mezzi</h3>
   <table>
     <thead><tr><th>Mezzo</th><th>Modello</th><th style="text-align:center;">N° fermi</th><th>Durata totale</th><th>Durata media</th></tr></thead>
     <tbody>${tblRows||'<tr><td colspan="5" style="text-align:center;color:#aaa;padding:20px;">Nessun fermo registrato in questo periodo</td></tr>'}</tbody>
