@@ -276,6 +276,11 @@ body.display-mode .display-bar{display:flex!important;}
 @keyframes fi{from{opacity:0}to{opacity:1}}
 .modal{background:var(--sur);border:1px solid var(--brd2);border-top:3px solid var(--acc);width:100%;max-width:480px;max-height:90vh;overflow-y:auto;animation:si .15s ease;}
 .modal.wide{max-width:600px;}
+.mfull{background:transparent;border:1px solid var(--brd2);color:var(--mut);font-size:15px;cursor:pointer;padding:2px 8px;line-height:1.2;border-radius:6px;margin-right:6px;}
+.mfull:hover{color:var(--txt,#fff);border-color:var(--acc);}
+.ov.full{padding:0;}
+.ov.full>.modal{box-sizing:border-box;max-width:none!important;width:100vw;height:100vh;height:100dvh;max-height:none!important;border-left:none;border-right:none;border-bottom:none;}
+.ov.full .t5{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));}
 @keyframes si{from{transform:translateY(-10px);opacity:0}to{transform:translateY(0);opacity:1}}
 .mh{padding:11px 15px;border-bottom:1px solid var(--brd);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--sur);z-index:1;}
 .mt{font-family:var(--sans);font-weight:900;font-size:16px;letter-spacing:2px;color:var(--acc);}
@@ -1632,7 +1637,7 @@ body.compact .stallid,body.compact .stall .stallid,body.fontg.compact .stall .st
  <div class="modal wide" onclick="sp(event)" style="display:flex;flex-direction:column;max-height:88vh;">
   <div class="mh">
    <div class="mt" style="color:#ff8a5c">📉 STATISTICHE FERMI</div>
-   <button class="mx" onclick="closeModal('mstat')">✕</button>
+   <span style="display:flex;align-items:center"><button class="mfull" id="mstat-full" onclick="statToggleFull()" title="Apri a pagina intera">⛶</button><button class="mx" onclick="closeModal('mstat')">✕</button></span>
   </div>
   <div class="mb" style="flex:1;overflow-y:auto;">
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
@@ -5174,7 +5179,20 @@ function printStatFermi(){
   win.document.close();
 }
 
+function statSetFull(on){
+  const ov=document.getElementById('mstat'),b=document.getElementById('mstat-full');
+  if(!ov)return;
+  ov.classList.toggle('full',on);
+  if(b){b.textContent=on?'🗗':'⛶';b.title=on?'Riduci a finestra':'Apri a pagina intera';}
+}
+function statToggleFull(){
+  const on=!document.getElementById('mstat').classList.contains('full');
+  statSetFull(on);
+  try{localStorage.setItem('depotrack_stat_full',on?'1':'0');}catch(e){}
+}
 function openStatFermi(){
+  let full=false;try{full=localStorage.getItem('depotrack_stat_full')==='1';}catch(e){}
+  statSetFull(full);
   statRender();
   openModal('mstat');
 }

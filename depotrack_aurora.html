@@ -324,6 +324,12 @@ body.nomotion .st{animation:none!important}
 .mscrim.top{z-index:110}
 .modal{width:min(560px,100%);border-radius:28px;background:color-mix(in srgb,var(--surf) 94%,transparent);border:1px solid var(--line);box-shadow:0 40px 100px rgba(0,0,0,.55);animation:pop .45s var(--spring) both;display:flex;flex-direction:column;max-height:86vh}
 .modal.wide{width:min(760px,100%)}
+.mh .xfull{width:34px;height:34px;border-radius:50%;background:rgba(128,128,150,.2);font-size:16px;line-height:1;margin-left:auto;color:inherit;border:none;cursor:pointer}
+.mh .xfull+.x2{margin-left:0}
+.mscrim.full{padding:0}
+.mscrim.full>.modal{width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;border-radius:0;border:none;background:var(--surf);animation:none}
+.mscrim.full .mb{flex:1}
+.mscrim.full .t5{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
 .modal.kpi{width:min(980px,100%)}
 .kmrem{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:rgba(40,0,0,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:kmrBg 1.6s ease-in-out infinite}
 @keyframes kmrBg{50%{background:rgba(90,0,0,.82)}}
@@ -2082,6 +2088,13 @@ function openStatFermi(){
   M=modal({title:'📉 Statistiche fermi',html:h,wide:true,onclose:function(){if(REDRAW===draw)REDRAW=null},foot:[
     {label:'📦 Archivio',keep:true,fn:openStatArch},{label:'📄 Report',keep:true,fn:function(){statPrint(STAT_DAYS)}},
     {label:'🧹 Correggi',keep:true,fn:statCorreggi},{label:'🗑 Svuota',cls:'danger',keep:true,fn:statSvuota},{label:'Chiudi'}]});
+  (function(){ /* pulsante pagina intera, ricordato tra un'apertura e l'altra */
+    var fb=document.createElement('button');fb.className='xfull';fb.type='button';
+    function setF(on){M.el.classList.toggle('full',on);fb.textContent=on?'🗗':'⛶';fb.title=on?'Riduci a finestra':'Apri a pagina intera';fb.setAttribute('aria-label',fb.title)}
+    var full=false;try{full=localStorage.getItem('depotrack_stat_full')==='1'}catch(e){}
+    fb.onclick=function(){var on=!M.el.classList.contains('full');setF(on);try{localStorage.setItem('depotrack_stat_full',on?'1':'0')}catch(e){}};
+    var x=$('.x2',M.el);x.parentNode.insertBefore(fb,x);setF(full);
+  })();
   $$('.chip',M.el).forEach(function(c){c.onclick=function(){STAT_DAYS=+c.dataset.d;draw()}});
   draw();REDRAW=draw;
 }
